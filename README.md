@@ -166,6 +166,12 @@ SELECT * FROM MESSAGE_LOG ORDER BY TIMESTAMP DESC;
 
 You will see every request/response pair that has been processed since startup.
 
+### ✨ Option B — Easy Browser Viewer (New!)
+If you want to skip the database console login, just go to:
+**[http://localhost:8080/logs](http://localhost:8080/logs)**
+
+This will return all message logs as a clean JSON list directly in your browser.
+
 > ⚠️ **Note:** H2 is an **in-memory** database. All data is lost when the application stops. This is by design for a simulation environment.
 
 ---
@@ -262,6 +268,8 @@ whatsapp-chatbot-backend/
 | `bye`, `goodbye`, `see you`| `Goodbye! 👋 Have a great day!`                          |
 | `help`                     | Shows list of supported commands                         |
 | *anything else*            | `Message received. ✅ Our team will get back to you shortly.` |
+| `GET /logs`                | View all saved messages as JSON list                     |
+| `GET /`                    | View the beautiful system landing page                   |
 
 ---
 
