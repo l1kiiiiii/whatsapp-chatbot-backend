@@ -1,0 +1,39 @@
+# render.yaml — Render Blueprint for whatsapp-chatbot-backend
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Deploy steps:
+#   1. Push this repository to GitHub.
+#   2. Go to https://dashboard.render.com → New → Blueprint.
+#   3. Connect the repository and let Render pick up this file automatically.
+
+services:
+  - type: web
+    name: whatsapp-chatbot-backend
+    runtime: docker                      # Use the Dockerfile in the repo root
+    plan: free                           # Render free tier
+    region: oregon                       # us-west-2; change to "frankfurt" for EU
+
+    # Docker build settings
+    dockerfilePath: ./Dockerfile         # Path relative to repo root
+    dockerContext: .
+
+    # Port Render will route traffic to (must match EXPOSE in Dockerfile)
+    port: 8080
+
+    # Environment variables exposed to the container at runtime.
+    # Sensitive values should use `generateValue: true` or be set in the
+    # Render dashboard as secret environment variables.
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: default
+      - key: SERVER_PORT
+        value: "8080"
+      - key: JAVA_OPTS
+        value: "-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0"
+
+    # Render health-check path (HTTP GET should return 2xx).
+    healthCheckPath: /webhook
+
+    # Auto-deploy from the main branch on every push.
+    autoDeploy: true
+    branch: main
